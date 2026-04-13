@@ -1,0 +1,19 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "username": "johndoe",
+      "position": "Senior Engineer",
+      "roles": ["Mechanic part", "Electrical part"]
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "username": "janesmith",
+      "position": "Project Manager",
+      "roles": ["Software part", "CEO"]
+    }
+  ],
+  "tasks": []
+}

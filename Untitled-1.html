@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans">
+    <div class="fixed top-4 left-4 z-50">
+        <img src="Velgo logo main (2) (1) (1).png" alt="Velgo Logo" class="w-32 md:w-40 h-auto">
+    </div>
+
+    <!-- Login Section -->
+    <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 rounded-lg shadow-2xl p-8 border border-slate-700">
+            <h1 class="text-3xl font-bold text-center mb-8 text-zinc-100">Production System</h1>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Username</label>
+                    <input type="text" id="username-input" placeholder="Enter your username" 
+                        class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                    Login
+                </button>
+            </form>
+            <p id="login-error" class="text-red-500 text-sm mt-4 text-center hidden"></p>
+        </div>
+        <div class="fixed bottom-4 right-4">
+            <button id="admin-link" class="text-slate-600 hover:text-slate-400 text-xs underline transition">
+                Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- User Dashboard Section -->
+    <div id="user-dashboard-section" class="min-h-screen bg-slate-950 p-8 hidden">
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="w-1/4 bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700 mr-8">
+                <h2 class="text-2xl font-bold text-zinc-100 mb-6">Profile</h2>
+                <div class="space-y-4">
+                    <p class="text-slate-300"><span class="font-semibold">Name:</span> <span id="sidebar-name" class="text-slate-100"></span></p>
+                    <p class="text-slate-300"><span class="font-semibold">Username:</span> <span id="sidebar-username" class="text-slate-100"></span></p>
+                    <p class="text-slate-300"><span class="font-semibold">Position:</span> <span id="sidebar-position" class="text-slate-100"></span></p>
+                </div>
+                <button id="dashboard-logout-btn" class="mt-8 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                    Logout
+                </button>
+            </div>
+            <!-- Main Content -->
+            <div class="flex-1 flex">
+                <div class="flex-1">
+                    <h1 class="text-3xl font-bold text-zinc-100 mb-8">Dashboard</h1>
+                    <div id="categories-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Categories will be dynamically added here -->
+                    </div>
+                    <!-- CEO Task Form -->
+                    <div id="ceo-task-form" class="mt-8 bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700 hidden">
+                        <h2 class="text-2xl font-bold text-zinc-100 mb-6">Add Task</h2>
+                        <form id="add-task-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Assign to</label>
+                                <select id="task-assigned-to" class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 focus:outline-none focus:border-blue-500">
+                                    <!-- Options will be populated -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Task Description</label>
+                                <textarea id="task-text" placeholder="Enter task description" rows="4" 
+                                    class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Due Date</label>
+                                <input type="date" id="task-date" 
+                                    class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                                Add Task
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Tasks Sidebar -->
+                <div class="w-1/3 ml-8">
+                    <h2 id="tasks-title" class="text-2xl font-bold text-zinc-100 mb-6">My Tasks</h2>
+                    <div id="tasks-container" class="space-y-4">
+                        <!-- Tasks will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Section -->
+    <div id="category-section" class="min-h-screen bg-slate-950 p-8 hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-zinc-100">Department</h1>
+                    <p id="department-name" class="text-xl text-slate-200 mt-2"></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="system.showSection('user-dashboard-section')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition">
+                        Back to Dashboard
+                    </button>
+                    <div id="department-actions"></div>
+                </div>
+            </div>
+
+            <div id="department-default-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700">
+                    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Team Members</h2>
+                    <ul id="department-users-list" class="space-y-3 text-slate-100"></ul>
+                </div>
+                <div class="bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700">
+                    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Department Tasks</h2>
+                    <ul id="department-tasks-list" class="space-y-3 text-slate-100"></ul>
+                </div>
+                <div class="bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold text-zinc-100">Subdepartments</h2>
+                        <button id="add-subcategory-btn" class="hidden bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-1 px-3 rounded transition">
+                            + Add
+                        </button>
+                    </div>
+                    <ul id="department-subcategories-list" class="space-y-3 text-slate-100"></ul>
+                </div>
+            </div>
+
+            <div id="department-bom-content" class="hidden"></div>
+        </div>
+    </div>
+
+    <!-- Subdepartment Section -->
+    <div id="subcategory-section" class="min-h-screen bg-slate-950 p-8 hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-zinc-100">Subdepartment</h1>
+                    <p id="subcategory-name" class="text-xl text-slate-200 mt-2"></p>
+                </div>
+                <button onclick="system.goBackToDepartment()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition">
+                    Back to Department
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- File Manager Panel -->
+                <div class="bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700 lg:col-span-1">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-zinc-100">Files</h2>
+                        <button id="upload-file-btn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-1 px-3 rounded transition">
+                            + Upload
+                        </button>
+                    </div>
+                    <ul id="subcategory-files-list" class="space-y-2 text-slate-100 max-h-96 overflow-y-auto"></ul>
+                </div>
+
+                <!-- File Upload Input (Hidden) -->
+                <input type="file" id="file-input" class="hidden" accept=".stl,.step,.stp,.pdf,.jpg,.png,.dwg,.f3d,.sldprt,.sldasm,.kicad_pcb,.kicad_sch,.kicad_pro,.kicad_mod,.net,.gbr,.drl,.zip">
+
+                <!-- Viewer Panel -->
+                <div class="bg-slate-900 rounded-lg shadow-2xl p-6 border border-slate-700 lg:col-span-3">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4">File Viewer</h2>
+                    <div id="file-viewer" class="w-full h-96 bg-slate-800 rounded border border-slate-700 flex items-center justify-center">
+                        <p class="text-slate-400">Select a file to view</p>
+                    </div>
+                    <div id="viewer-info" class="mt-4 text-slate-400 text-sm"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Section -->
+    <div id="admin-section" class="min-h-screen bg-slate-950 p-8 hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-zinc-100">Admin Dashboard</h1>
+                <button id="close-admin-btn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition">
+                    Back to Login
+                </button>
+            </div>
+
+            <div class="bg-slate-900 rounded-lg shadow-2xl p-8 border border-slate-700">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-zinc-100">Personals</h2>
+                    <button id="add-worker-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition">
+                        + Add Worker
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="border-b border-slate-600">
+                            <tr>
+                                <th class="px-4 py-3 text-slate-300 font-semibold">ID</th>
+                                <th class="px-4 py-3 text-slate-300 font-semibold">Name</th>
+                                <th class="px-4 py-3 text-slate-300 font-semibold">Username</th>
+                                <th class="px-4 py-3 text-slate-300 font-semibold">Position</th>
+                                <th class="px-4 py-3 text-slate-300 font-semibold">Roles</th>
+                                <th class="px-4 py-3 text-slate-300 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workers-tbody" class="divide-y divide-slate-700">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-lg shadow-2xl p-8 mt-8 border border-slate-700">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                    <h2 class="text-2xl font-bold text-zinc-100">Data Source</h2>
+                    <div class="flex gap-3">
+                        <button id="refresh-drive-btn" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded transition">
+                            Refresh from Script
+                        </button>
+                        <button id="sync-script-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded transition">
+                            Sync to Script
+                        </button>
+                        <button id="open-drive-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                            Open Drive
+                        </button>
+                    </div>
+                </div>
+                <p class="text-slate-300 mb-4">Данные загружаются из локального `data.json` и из Google Apps Script. Изменения сохраняются локально и отправляются в Apps Script при синхронизации.</p>
+                <div class="aspect-video overflow-hidden rounded border border-slate-700">
+                    <iframe id="google-drive-frame" src="https://drive.google.com/embeddedfolderview?id=1FCTdnjTVgv1xnrrLYU7Nb1VoyM1FiVvD#grid" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Worker Modal -->
+    <div id="add-worker-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 rounded-lg shadow-2xl p-8 w-full max-w-md border border-slate-700">
+            <h2 class="text-2xl font-bold text-zinc-100 mb-6">Add New Worker</h2>
+            <form id="add-worker-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+                    <input type="text" id="worker-name" placeholder="John Doe" 
+                        class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Username</label>
+                    <input type="text" id="worker-username" placeholder="johndoe" 
+                        class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Position</label>
+                    <input type="text" id="worker-position" placeholder="Engineer" 
+                        class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Roles (select all that apply)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" value="Mechanic part" class="worker-role mr-2">
+                            <span class="text-slate-100">Mechanic part</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="Electrical part" class="worker-role mr-2">
+                            <span class="text-slate-100">Electrical part</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="Software part" class="worker-role mr-2">
+                            <span class="text-slate-100">Software part</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="Media part" class="worker-role mr-2">
+                            <span class="text-slate-100">Media part</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="CEO" class="worker-role mr-2">
+                            <span class="text-slate-100">CEO</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                        Add Worker
+                    </button>
+                    <button type="button" id="cancel-modal-btn" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
+    <script src="system.js"></script>
+    <script>
+        // Event listeners
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            login();
+        });
+
+        document.getElementById('dashboard-logout-btn').addEventListener('click', logout);
+
+        document.getElementById('admin-link').addEventListener('click', adminAccess);
+
+        document.getElementById('close-admin-btn').addEventListener('click', () => system.showSection('login-section'));
+
+        document.getElementById('add-worker-btn').addEventListener('click', () => {
+            document.getElementById('add-worker-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('cancel-modal-btn').addEventListener('click', () => {
+            document.getElementById('add-worker-modal').classList.add('hidden');
+            document.getElementById('add-worker-form').reset();
+        });
+
+        document.getElementById('add-worker-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            addWorker();
+            document.getElementById('add-worker-modal').classList.add('hidden');
+        });
+
+        document.getElementById('add-task-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            addTask();
+        });
+
+        document.getElementById('open-drive-btn').addEventListener('click', () => {
+            const driveUrl = `https://drive.google.com/drive/folders/${system.GOOGLE_DRIVE_FOLDER_ID}`;
+            window.open(driveUrl, '_blank');
+        });
+
+        document.getElementById('refresh-drive-btn').addEventListener('click', async () => {
+            const success = await system.loadDataFromScript();
+            if (success) {
+                system.renderWorkersDOM();
+                system.populateUserSelectDOM();
+                alert('Данные обновлены из Apps Script.');
+            } else {
+                alert('Не удалось загрузить данные из Apps Script. Проверьте URL и доступность.');
+            }
+        });
+
+        document.getElementById('sync-script-btn').addEventListener('click', async () => {
+            const success = await system.synchronizeAllData();
+            system.renderWorkersDOM(); // Refresh display after sync
+            system.populateUserSelectDOM();
+            if (success) {
+                alert('Данные успешно отправлены в Apps Script.');
+            } else {
+                alert('Не удалось отправить данные в Apps Script.');
+            }
+        });
+
+        document.getElementById('upload-file-btn').addEventListener('click', () => {
+            document.getElementById('file-input').click();
+        });
+
+        document.getElementById('file-input').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) {
+                return;
+            }
+
+            const fullName = document.getElementById('subcategory-name').textContent;
+            const parts = fullName.split(' > ');
+            const categoryName = parts[0];
+            const subcategoryName = parts[1];
+
+            if (categoryName && subcategoryName) {
+                await system.uploadFile(categoryName, subcategoryName, file);
+            }
+
+            e.target.value = '';
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.location.protocol === 'file:') {
+                const targetUrl = 'http://localhost:8000/Untitled-1.html';
+                if (confirm('Страница открыта через file://, поэтому часть функций не работает. Перейти на ' + targetUrl + ' ?')) {
+                    window.location.href = targetUrl;
+                    return;
+                }
+                alert('Откройте страницу через локальный сервер: ' + targetUrl);
+            }
+
+            const driveFrame = document.getElementById('google-drive-frame');
+            if (driveFrame) {
+                driveFrame.src = system.GOOGLE_DRIVE_EMBED_URL;
+            }
+            await system.initializeDatabase();
+            system.populateUserSelectDOM();
+        });
+    </script>
+</body>
+</html>
